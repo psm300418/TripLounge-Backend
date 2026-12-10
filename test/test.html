@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TripLounge 댓글 기능 테스트</title>
+    <link rel="stylesheet" href="/test.css">
+    <script src="/test.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TRIPLOUNGE · LOCAL TEST</p>
+          <h1>게시글과 댓글 테스트</h1>
+          <p class="subtitle">로그인 후 게시글을 만들고 댓글과 대댓글의 조회·작성·수정·삭제를 확인하세요.</p>
+        </div>
+        <div class="session-box">
+          <span id="session-status" class="session-status">로그인 확인 중</span>
+          <a class="button button-secondary" href="/test/location">사진 위치태그 테스트</a>
+          <button id="logout-button" class="button button-muted" type="button" hidden>로그아웃</button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="login-panel" class="panel login-panel">
+        <div>
+          <p class="section-label">01 · 인증</p>
+          <h2>로그인</h2>
+          <p class="help-text">Supabase에 등록된 소셜 로그인 계정으로 로그인하세요.</p>
+        </div>
+        <div class="login-controls">
+          <label class="field compact-field" for="provider-select">
+            <span>로그인 방식</span>
+            <select id="provider-select">
+              <option value="google">Google</option>
+              <option value="kakao">Kakao</option>
+              <option value="apple">Apple</option>
+            </select>
+          </label>
+          <button id="login-button" class="button button-primary" type="button">소셜 로그인</button>
+        </div>
+        <p class="fine-print">이 페이지 주소는 CLIENT_ORIGIN과 같아야 합니다. AUTH_REDIRECT_URL과 Supabase 허용 Redirect URLs에는 이 서버의 /auth/callback 주소를 등록하세요.</p>
+      </section>
+
+      <section id="workspace" hidden>
+        <section class="panel settings-panel">
+          <div>
+            <p class="section-label">연결 설정</p>
+            <h2>API 주소</h2>
+          </div>
+          <label class="field api-field" for="api-base">
+            <span>백엔드 주소</span>
+            <input id="api-base" type="url" autocomplete="url" spellcheck="false">
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">02 · 게시글</p>
+              <h2>테스트 게시글 작성</h2>
+            </div>
+            <span class="step-badge">POST /posts</span>
+          </div>
+          <form id="post-form" class="form-grid">
+            <label class="field" for="start-date">
+              <span>시작일</span>
+              <input id="start-date" name="startDate" type="date" required>
+            </label>
+            <label class="field" for="end-date">
+              <span>종료일</span>
+              <input id="end-date" name="endDate" type="date" required>
+            </label>
+            <label class="field" for="visibility">
+              <span>공개 범위</span>
+              <select id="visibility" name="visibility">
+                <option value="PUBLIC">전체 공개</option>
+                <option value="FRIENDS">친구 공개</option>
+                <option value="MEMBERS_ONLY">동행 멤버 공개</option>
+                <option value="PRIVATE">비공개</option>
+              </select>
+            </label>
+            <label class="field field-wide" for="post-title">
+              <span>여행 제목</span>
+              <input id="post-title" type="text" maxlength="255" value="댓글 기능 테스트" required>
+            </label>
+            <label class="field field-wide" for="post-content">
+              <span>여행 기록</span>
+              <textarea id="post-content" rows="4" required>댓글 API를 확인하기 위한 테스트 게시글입니다.</textarea>
+            </label>
+            <div class="form-actions field-wide">
+              <button id="create-post-button" class="button button-primary" type="submit">게시글 작성</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">03 · 대상 선택</p>
+              <h2>게시글 조회</h2>
+            </div>
+            <span class="step-badge">GET /posts/:id</span>
+          </div>
+          <form id="post-lookup-form" class="lookup-form">
+            <label class="field" for="post-id">
+              <span>게시글 ID</span>
+              <input id="post-id" type="number" min="1" step="1" placeholder="작성 후 자동 입력" required>
+            </label>
+            <button id="load-post-button" class="button button-secondary" type="submit">게시글과 댓글 불러오기</button>
+          </form>
+          <div id="post-summary" class="post-summary" hidden></div>
+        </section>
+
+        <section class="panel comments-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">04 · 댓글</p>
+              <h2>댓글</h2>
+            </div>
+            <span id="comment-total" class="count-badge">0개</span>
+          </div>
+
+          <form id="comment-form" class="comment-form">
+            <label class="field" for="comment-content">
+              <span>댓글 내용</span>
+              <textarea id="comment-content" rows="3" maxlength="2000" placeholder="댓글을 입력하세요. (최대 2,000자)" required></textarea>
+            </label>
+            <div class="form-actions">
+              <span id="comment-length" class="character-count">0 / 2,000</span>
+              <button id="create-comment-button" class="button button-primary" type="submit" disabled>댓글 작성</button>
+            </div>
+          </form>
+
+          <div id="comments-list" class="comments-list">
+            <p class="empty-state">먼저 게시글을 불러오면 댓글이 표시됩니다.</p>
+          </div>
+          <div class="pagination">
+            <button id="previous-page" class="button button-muted" type="button" disabled>이전</button>
+            <span id="page-label">-</span>
+            <button id="next-page" class="button button-muted" type="button" disabled>다음</button>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer-note">개발 환경 전용 페이지입니다. 게시글과 댓글은 실제 연결된 DB에 저장됩니다.</footer>
+    </main>
+  </body>
+</html>

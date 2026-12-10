@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>사진 위치태그 테스트 · TripLounge</title>
+    <link rel="stylesheet" href="/test/location.css">
+    <script src="/test/location.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TRIPLOUNGE · LOCATION TEST</p>
+          <h1>사진 위치태그 확인</h1>
+          <p class="subtitle">사진을 업로드해 EXIF 좌표와 네이버 역지오코딩 주소를 확인합니다.</p>
+        </div>
+        <div class="session-box">
+          <span id="session-status" class="session-status">로그인 확인 중</span>
+          <a class="button button-muted" href="/test">댓글 테스트 화면</a>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="login-panel" class="panel login-panel" hidden>
+        <div class="login-icon" aria-hidden="true">↗</div>
+        <div>
+          <h2>로그인이 필요합니다</h2>
+          <p>댓글 테스트 화면에서 소셜 로그인한 뒤 이 페이지로 돌아오세요.</p>
+        </div>
+        <a class="button button-primary" href="/test">로그인 화면 열기</a>
+      </section>
+
+      <section id="workspace" hidden>
+        <section class="panel upload-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">01 · 사진 선택</p>
+              <h2>위치정보가 포함된 사진 업로드</h2>
+            </div>
+            <span class="step-badge">POST /posts/images · 최대 10MB</span>
+          </div>
+
+          <label id="drop-area" class="drop-area" for="image-file">
+            <span class="upload-mark" aria-hidden="true">＋</span>
+            <strong>사진을 선택하세요</strong>
+            <span>JPG, PNG, HEIC 등 이미지 파일 · 최대 10MB</span>
+            <input id="image-file" type="file" accept="image/*">
+          </label>
+
+          <div id="selection" class="selection" hidden>
+            <div class="preview-frame">
+              <img id="image-preview" alt="선택한 사진 미리보기">
+            </div>
+            <div class="selection-info">
+              <strong id="file-name"></strong>
+              <span id="file-details"></span>
+              <button id="upload-button" class="button button-primary" type="button" disabled>업로드하고 위치 확인</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="result-panel" class="panel result-panel" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">02 · 추출 결과</p>
+              <h2>사진 위치 정보</h2>
+            </div>
+            <span id="result-status" class="result-status"></span>
+          </div>
+
+          <div class="result-grid">
+            <article class="result-card">
+              <span class="result-label">촬영 시각</span>
+              <strong id="taken-at">-</strong>
+              <small>EXIF DateTimeOriginal</small>
+            </article>
+            <article class="result-card">
+              <span class="result-label">위도 · 경도</span>
+              <strong id="coordinates">-</strong>
+              <a id="map-link" class="text-link" target="_blank" rel="noopener noreferrer" hidden>지도에서 보기 ↗</a>
+              <small>사진 EXIF GPS</small>
+            </article>
+            <article class="result-card address-card">
+              <span class="result-label">도로명 주소</span>
+              <strong id="address">-</strong>
+              <small id="address-note">네이버 역지오코딩 결과</small>
+            </article>
+          </div>
+
+          <div class="uploaded-file">
+            <span>스토리지 업로드 주소</span>
+            <a id="image-url" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <p class="scope-note">이 테스트는 사진 업로드 응답을 확인합니다. 게시글이나 게시글 사진 레코드는 생성하지 않습니다.</p>
+        </section>
+
+        <section class="panel tips-panel">
+          <h2>결과 읽기</h2>
+          <ul>
+            <li>좌표가 없으면 사진에 GPS EXIF 정보가 없는 상태입니다.</li>
+            <li>좌표는 있지만 주소가 없으면 네이버에서 도로명 주소를 찾지 못했거나 API 요청이 실패한 상태입니다.</li>
+            <li>테스트 업로드는 Supabase Storage에 파일을 저장합니다.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
