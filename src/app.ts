@@ -38,6 +38,9 @@ const serveTestFile = (fileName: string) => (_req: express.Request, res: express
 app.get("/test", serveTestFile("test/test.html"));
 app.get("/test.css", serveTestFile("test/test.css"));
 app.get("/test.js", serveTestFile("test/test.js"));
+app.get("/test/location", serveTestFile("test/location.html"));
+app.get("/test/location.css", serveTestFile("test/location.css"));
+app.get("/test/location.js", serveTestFile("test/location.js"));
 app.use("/auth", authRouter);
 app.get("/auth/callback", serveTestFile("test/test.html"));
 app.use("/shared/posts", sharedPostRouter);
