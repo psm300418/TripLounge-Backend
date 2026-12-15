@@ -10,12 +10,12 @@ const service = (res: Response) => {
 export class FriendController {
   // 현재 사용자의 친구 코드를 조회해 공통 성공 응답으로 반환한다.
   code = async (_req: Request, res: Response): Promise<void> => { res.json({ success: true, data: await service(res).code() }); };
-  // 검증된 페이지·검색 조건을 서비스에 전달해 친구 목록을 반환한다.
+  // 검증된 페이지, 검색 조건을 서비스에 전달해 친구 목록을 반환한다.
   list = async (_req: Request, res: Response): Promise<void> => {
     const { page, limit, q } = res.locals.query as { page: number; limit: number; q: string };
     res.json({ success: true, data: await service(res).list(page, limit, q) });
   };
-  // 검증된 방향·상태·페이지 조건으로 친구 요청 목록을 조회한다.
+  // 검증된 방향, 상태, 페이지 조건으로 친구 요청 목록을 조회한다.
   requests = async (_req: Request, res: Response): Promise<void> => {
     res.json({ success: true, data: await service(res).requests(res.locals.query as FriendRequestQuery) });
   };
@@ -23,7 +23,7 @@ export class FriendController {
   createRequest = async (req: Request, res: Response): Promise<void> => {
     res.status(201).json({ success: true, data: await service(res).createRequest((req.body as { friendCode: string }).friendCode) });
   };
-  // 요청 ID와 처리 상태를 사용해 승인·거절·취소를 수행한다.
+  // 요청 ID와 처리 상태를 사용해 승인, 거절, 취소를 수행한다.
   respond = async (req: Request, res: Response): Promise<void> => {
     res.json({ success: true, data: await service(res).respond((res.locals.params as { id: string }).id, (req.body as { status: FriendRequestStatus }).status) });
   };
