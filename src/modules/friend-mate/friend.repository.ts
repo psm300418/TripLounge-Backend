@@ -3,7 +3,7 @@ import { checkDb } from "../../utils/database.js";
 import type { FriendRequestQuery, FriendRequestStatus } from "./friend.schema.js";
 export class FriendRepository {
   constructor(private readonly supabase: SupabaseClient, private readonly userId: string) {}
-  // 현재 사용자 ID로 저장된 친구 코드를 읽어 가입 때 발급된 값을 반환한다.
+  // 현재 사용자 ID로 저장된 친구 코드를 읽어 가입 때 발급된 값을 반환.
   async code() {
     const { data, error } = await this.supabase.from("friend_codes").select("friend_code").eq("user_id", this.userId).single();
     checkDb(error); return { friendCode: (data as { friend_code: string }).friend_code };
