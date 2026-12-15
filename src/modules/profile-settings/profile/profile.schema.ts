@@ -1,5 +1,5 @@
 import { z } from "zod";
-// 프로필 입력의 길이·형식·HTTPS 주소를 검증하고 허용되지 않은 필드를 거부한다.
+// 프로필 입력의 길이, 형식, HTTPS 주소를 검증하고 허용되지 않은 필드를 거부한다.
 export const updateProfileSchema = z.object({
   // 닉네임 공백을 정리하고 2자 이상 12자 이하일 때만 허용한다.
   nickname: z.string().trim().min(2).max(12).optional(),

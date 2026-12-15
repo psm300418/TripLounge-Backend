@@ -4,7 +4,7 @@ import { checkDb } from "../../../utils/database.js";
 import type { FeedInput, FeedFilter } from "./feed.schema.js";
 export class FeedRepository {
   constructor(private readonly supabase: SupabaseClient, private readonly userId: string) {}
-  // 검색,정렬,공개 범위 처리는 DB 함수에 맡기고 페이지 번호를 행 시작 위치로 바꾼다.
+  // 검색, 정렬, 공개 범위 처리는 DB 함수에 맡기고 페이지 번호를 행 시작 위치로 바꾼다.
   async list(input: FeedInput) {
     const { data, error } = await this.supabase.rpc("list_feed", {
       p_sort: input.sort, p_scope: input.scope, p_query: input.q,
@@ -29,7 +29,7 @@ export class FeedRepository {
     const summary = await likeRepository.findLikeSummary(postId, this.userId, this.supabase);
     return { ...data, ...(people.data as { author: unknown; mates: unknown[] } | null), ...summary, like_count: summary.likeCount, liked: summary.likedByMe };
   }
-  // 지정한 게시글과 일차에 속한 일정·사진만 읽고 사진 순서를 유지한다.
+  // 지정한 게시글과 일차에 속한 일정, 사진만 읽고 사진 순서를 유지한다.
   async findDay(postId: number, dayNumber: number) {
     const { data, error } = await this.supabase.from("post_days")
       .select("id,post_id,day_number,date,title,content,post_photos(id,image_url,taken_at,place_name,address,latitude,longitude,order_index)")
