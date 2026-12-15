@@ -13,7 +13,7 @@ export class FriendRepository {
     const { data, error } = await this.supabase.rpc("search_friends", { p_query: q, p_limit: limit, p_offset: (page - 1) * limit });
     checkDb(error); return data as unknown;
   }
-  // 방향·상태·페이지 조건을 DB 함수에 전달해 참여자 확인과 상대 프로필 결합을 수행한다.
+  // 방향, 상태, 페이지 조건을 DB 함수에 전달해 참여자 확인과 상대 프로필 결합을 수행한다.
   async requests(input: FriendRequestQuery) {
     const { data, error } = await this.supabase.rpc("list_friend_requests", {
       p_direction: input.direction, p_status: input.status,
