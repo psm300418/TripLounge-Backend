@@ -5,9 +5,9 @@ import { uuidIdSchema } from "../../utils/schema.js";
 import { rateLimit } from "../../middlewares/rateLimit.middleware.js";
 import { friendController } from "./friend.controller.js";
 import { friendQuerySchema, friendRequestQuerySchema, createFriendRequestSchema, respondFriendRequestSchema } from "./friend.schema.js";
-// 친구 코드·친구 목록·친구 삭제 경로를 관리하는 라우터를 생성한다.
+// 친구 코드, 친구 목록, 친구 삭제 경로를 관리하는 라우터를 생성한다.
 export const friendRouter = Router();
-// 친구 요청 조회·생성·응답 경로를 관리하는 라우터를 생성한다.
+// 친구 요청 조회, 생성, 응답 경로를 관리하는 라우터를 생성한다.
 export const friendRequestRouter = Router();
 friendRouter.get("/code", asyncHandler(friendController.code));
 // 검색어와 페이지 입력을 검증한 뒤 친구 목록 컨트롤러를 실행한다.
