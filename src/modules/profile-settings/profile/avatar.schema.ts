@@ -4,7 +4,7 @@ export const avatarMaxBytes = 5 * 1024 * 1024;
 export const avatarBucket = "profile-avatars";
 export type AvatarImage = { extension: "jpg" | "png" | "webp"; contentType: "image/jpeg" | "image/png" | "image/webp" };
 
-// 가로·세로가 양수이고 총 화소 수가 2,500만 이하인지 확인한다.
+// 가로, 세로가 양수이고 총 화소 수가 2,500만 이하인지 확인한다.
 function dimensions(width: number, height: number): void {
   if (width < 1 || height < 1 || width * height > 25000000) throw new Error("invalid dimensions");
 }
@@ -31,7 +31,7 @@ export function inspectAvatar(bytes: Buffer): AvatarImage {
     }
     throw new Error("truncated PNG");
   }
-  // JPEG 시작·종료 마커와 세그먼트 길이를 검사해 잘린 파일을 거부한다.
+  // JPEG 시작, 종료 마커와 세그먼트 길이를 검사해 잘린 파일을 거부한다.
   if (bytes.length >= 12 && bytes[0] === 0xff && bytes[1] === 0xd8) {
     if (bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) throw new Error("truncated JPEG");
     let hasFrame = false;
